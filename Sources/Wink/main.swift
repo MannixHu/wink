@@ -578,7 +578,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let alert = NSAlert()
         alert.messageText = "Wink"
         alert.informativeText = error.localizedDescription
-        let canRetry = session.hasPendingRecovery && !session.isDimming
+        let canRetry = session.isActive && session.hasPendingRecovery && !session.isDimming
         if canRetry { alert.addButton(withTitle: L10n.text("Retry Restore")) }
         alert.addButton(withTitle: L10n.text("OK"))
         NSApp.activate(ignoringOtherApps: true)
